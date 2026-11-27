@@ -92,7 +92,6 @@ id-resolver/
 ├── pyproject.toml
 ├── .gitignore
 ├── LICENSE
-├── PLAN.md               # 14 天落地计划
 └── README.md
 ```
 

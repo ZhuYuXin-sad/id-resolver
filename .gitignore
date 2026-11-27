@@ -1,0 +1,20 @@
+# 鐢熸垚鏁版嵁 / 娓呮礂鍚庣殑鏁版嵁 / 鏁版嵁搴撴枃浠讹紙浣撶Н澶э紝涓嶅叆搴擄級
+data/
+*.duckdb
+*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+
+# 私人计划，不公开
+PLAN.md

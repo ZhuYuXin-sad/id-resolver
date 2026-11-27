@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "id-resolver"
+version = "0.2.0"
+description = "多源异构身份数据的 ETL 治理与泄露自查检索系统（教学/演示，合成数据）"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "duckdb>=0.10",
+    "typer>=0.12",
+    "rich>=13.0",
+]
+
+[project.scripts]
+id-resolver = "id_resolver.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["id_resolver*"]

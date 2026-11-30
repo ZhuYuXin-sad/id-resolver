@@ -35,7 +35,7 @@ def gen_id(rng: random.Random) -> str:
 
 
 def gen_phone(rng: random.Random) -> str:
-    return rng.choice(["13", "15", "17", "18", "19"]) + \
+    return rng.choice(["13", "15", "16", "17", "18", "19"]) + \
            "".join(str(rng.randint(0, 9)) for _ in range(9))
 
 

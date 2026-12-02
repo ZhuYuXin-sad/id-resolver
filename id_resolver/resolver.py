@@ -31,11 +31,14 @@ class Resolver:
                 source  VARCHAR
             )
         """)
-        con.execute(f"""
+        con.execute(
+            """
             INSERT INTO people
             SELECT phone, name, id_card, address, source
-            FROM read_csv_auto('{clean_csv}', header=true)
-        """)
+            FROM read_csv_auto(?, header=true, all_varchar=true)
+            """,
+            [clean_csv],
+        )
         con.execute("CREATE INDEX idx_phone ON people(phone)")
         con.close()
         return cls(db_path)

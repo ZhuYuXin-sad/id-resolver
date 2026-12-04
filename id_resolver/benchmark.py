@@ -41,6 +41,12 @@ def bench_lookup(db_path: str, queries: list[str], iters: int = 100):
 
 
 def main():
+    # 危险操作确认：benchmark 会覆盖 data/ 下的数据，需显式 --yes 才执行
+    if "--yes" not in sys.argv:
+        print("警告：benchmark 会覆盖 data/ 下的 raw_data.csv、clean_data.csv、sgk.duckdb。")
+        print("如确认，请加 --yes 参数重跑：python -m id_resolver.benchmark 1000000 --yes")
+        return
+
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 2_000_000
     raw = "data/raw_data.csv"
     clean_csv = "data/clean_data.csv"

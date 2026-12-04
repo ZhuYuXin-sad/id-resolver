@@ -24,7 +24,7 @@
 | 层 | 选型 | 说明 |
 |---|---|---|
 | 存储 / 检索 | **DuckDB** | 零依赖嵌入式列式数据库，单机即可支撑千万级分析 |
-| 索引 | 主键 + B-tree 索引 | 手机号精确反查接近 O(1) |
+| 索引 | 主键 + ART 索引 | 手机号精确反查接近 O(1) |
 | CLI | **Typer + Rich** | 交互友好的终端查询 |
 | 数据 | 确定性合成数据 | `random.Random(seed)` 可复现，无隐私负担 |
 
@@ -85,7 +85,7 @@ id-resolver/
 │   ├── etl.py           # 归一化 / 乱码修复 / 去重
 │   ├── resolver.py      # DuckDB 建库 + 精确/模糊检索
 │   ├── cli.py           # Typer+Rich 命令行
-│   └── benchmark.py     # 千万级性能对比
+│   ├── benchmark.py     # 千万级性能对比
 │   └── bench_index.py    # 索引 vs 无索引 对比
 ├── tests/
 │   └── test_core.py      # 归一化/去重/检索 单元测试

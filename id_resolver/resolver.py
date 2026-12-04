@@ -76,10 +76,12 @@ class Resolver:
         name = (name or "").strip()
         if not name:
             return []
+        # 转义 LIKE 通配符，避免用户输入的 % / _ 被当作通配符
+        escaped = name.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         rows = self.con.execute(
             "SELECT phone, name, id_card, address, source FROM people "
-            "WHERE name LIKE ? ORDER BY name LIMIT ?",
-            [f"%{name}%", limit],
+            "WHERE name LIKE ? ESCAPE '\\' ORDER BY name LIMIT ?",
+            [f"%{escaped}%", limit],
         ).fetchall()
         return [{"phone": r[0], "name": r[1], "id_card": r[2],
                  "address": r[3], "source": r[4]} for r in rows]
